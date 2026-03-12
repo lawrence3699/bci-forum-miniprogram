@@ -1,0 +1,77 @@
+<!--
+  文章详情页
+  标题 + 来源/日期 + 富文本内容 + 分享
+-->
+<view class="page-article-detail">
+  <!-- 骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton-wrapper">
+    <loading-skeleton type="article" count="1" />
+  </view>
+
+  <!-- 文章内容 -->
+  <view wx:elif="{{article}}" class="article-wrapper">
+    <!-- 文章头部 -->
+    <view class="article-header">
+      <text class="article-title text-hero text-bold">{{article.title}}</text>
+      <view class="article-meta flex items-center">
+        <text wx:if="{{article.source}}" class="meta-source text-caption">
+          {{article.source}}
+        </text>
+        <text wx:if="{{article.source && formattedDate}}" class="meta-dot text-secondary">&#183;</text>
+        <text wx:if="{{formattedDate}}" class="meta-date text-caption text-secondary">
+          {{formattedDate}}
+        </text>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 封面图 -->
+    <view wx:if="{{article.coverImage}}" class="article-cover">
+      <image
+        class="cover-image"
+        src="{{article.coverImage}}"
+        mode="widthFix"
+      />
+    </view>
+
+    <!-- 文章正文（富文本） -->
+    <view class="article-body">
+      <rich-text
+        class="rich-content"
+        nodes="{{article.content}}"
+      />
+    </view>
+
+    <!-- 文章底部 -->
+    <view class="article-footer">
+      <view class="divider"></view>
+      <view class="footer-actions flex-center">
+        <button
+          class="share-btn flex-center"
+          open-type="share"
+          plain="true"
+        >
+          <text class="share-icon">&#x2709;</text>
+          <text class="share-text">分享文章</text>
+        </button>
+      </view>
+
+      <!-- 免责声明 -->
+      <view class="disclaimer-box">
+        <text class="disclaimer-text text-caption text-secondary">
+          本文仅供信息参考，不构成医疗建议。如有健康问题，请咨询专业医疗人员。
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文章不存在 -->
+  <view wx:elif="{{!loading && !article}}" class="empty-state flex-center flex-col">
+    <text class="empty-icon">&#128196;</text>
+    <text class="text-secondary">文章不存在或已被删除</text>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="safe-bottom"></view>
+</view>

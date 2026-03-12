@@ -1,0 +1,260 @@
+<!--
+  管理后台 — 举报管理 + 文章管理
+  双 Tab 切换 + 列表 + 操作按钮 + 创建文章表单
+-->
+<view class="page-admin">
+  <!-- Tab 切换栏 -->
+  <view class="tab-bar">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab-item {{activeTab === item.key ? 'tab-item--active' : ''}}"
+      bindtap="onTabTap"
+      data-key="{{item.key}}"
+    >
+      <text class="tab-label">{{item.label}}</text>
+      <view wx:if="{{activeTab === item.key}}" class="tab-indicator"></view>
+    </view>
+  </view>
+
+  <!-- ========== 举报管理 ========== -->
+  <view wx:if="{{activeTab === 'reports'}}">
+    <!-- 加载中 -->
+    <view wx:if="{{reportsLoading}}" class="skeleton-list">
+      <loading-skeleton type="post" count="3" />
+    </view>
+
+    <!-- 举报列表 -->
+    <view wx:elif="{{!reportsEmpty}}" class="report-list">
+      <view
+        wx:for="{{reports}}"
+        wx:key="_id"
+        class="report-card"
+      >
+        <!-- 举报信息 -->
+        <view class="report-header">
+          <view class="report-reason-tag">
+            <text class="report-reason-text">{{item.reasonLabel || item.reason}}</text>
+          </view>
+          <text class="report-time">{{item.createTimeText || ''}}</text>
+        </view>
+
+        <!-- 被举报内容摘要 -->
+        <view wx:if="{{item.contentSnippet}}" class="report-content">
+          <text class="report-content-text">{{item.contentSnippet}}</text>
+        </view>
+
+        <!-- 举报者信息 -->
+        <view class="report-meta">
+          <text class="report-meta-text">举报人：{{item.reporterName || '匿名用户'}}</text>
+        </view>
+
+        <!-- 操作按钮 -->
+        <view class="report-actions">
+          <view
+            class="action-btn action-btn--danger"
+            bindtap="onReviewReport"
+            data-index="{{index}}"
+          >
+            <text class="action-btn-text">确认违规</text>
+          </view>
+          <view
+            class="action-btn action-btn--outline"
+            bindtap="onDismissReport"
+            data-index="{{index}}"
+          >
+            <text class="action-btn-text">驳回</text>
+          </view>
+          <view
+            wx:if="{{item.postId}}"
+            class="action-btn action-btn--warning"
+            bindtap="onHidePost"
+            data-postid="{{item.postId}}"
+          >
+            <text class="action-btn-text">隐藏帖子</text>
+          </view>
+          <view
+            wx:if="{{item.postId}}"
+            class="action-btn action-btn--danger-outline"
+            bindtap="onDeletePost"
+            data-postid="{{item.postId}}"
+          >
+            <text class="action-btn-text">删除帖子</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <empty-state
+      wx:else
+      icon="✅"
+      title="暂无待处理举报"
+      description="所有举报已处理完毕"
+    />
+  </view>
+
+  <!-- ========== 文章管理 ========== -->
+  <view wx:if="{{activeTab === 'articles'}}">
+    <!-- 顶部操作栏 -->
+    <view class="articles-toolbar">
+      <view class="btn-create" bindtap="onShowCreateForm">
+        <text class="btn-create-text">+ 发布新文章</text>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view wx:if="{{articlesLoading}}" class="skeleton-list">
+      <loading-skeleton type="article" count="3" />
+    </view>
+
+    <!-- 文章列表 -->
+    <view wx:elif="{{!articlesEmpty}}" class="article-manage-list">
+      <view
+        wx:for="{{articles}}"
+        wx:key="_id"
+        class="article-manage-card"
+      >
+        <view class="article-manage-body">
+          <view class="article-manage-info">
+            <text class="article-manage-title">{{item.title}}</text>
+            <text class="article-manage-summary">{{item.summary || '暂无摘要'}}</text>
+            <view class="article-manage-meta">
+              <text class="article-manage-source">{{item.source || '未知来源'}}</text>
+              <text class="article-manage-dot">·</text>
+              <text class="article-manage-category">{{item.categoryName || '未分类'}}</text>
+            </view>
+          </view>
+          <image
+            wx:if="{{item.coverImage}}"
+            class="article-manage-cover"
+            src="{{item.coverImage}}"
+            mode="aspectFill"
+          />
+        </view>
+
+        <view class="article-manage-actions">
+          <view
+            class="action-btn action-btn--danger-outline"
+            bindtap="onDeleteArticle"
+            data-index="{{index}}"
+          >
+            <text class="action-btn-text">删除</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 加载更多 -->
+      <view wx:if="{{articlesHasMore}}" class="load-more-btn" bindtap="onLoadMoreArticles">
+        <text class="load-more-text">加载更多</text>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <empty-state
+      wx:elif="{{!articlesLoading}}"
+      icon="📰"
+      title="暂无文章"
+      description="点击上方按钮发布第一篇文章"
+    />
+  </view>
+
+  <!-- ========== 创建文章弹层 ========== -->
+  <view wx:if="{{showCreateForm}}" class="form-overlay" bindtap="onHideCreateForm">
+    <view class="form-container" catchtap="">
+      <view class="form-header">
+        <text class="form-title">发布新文章</text>
+        <text class="form-close" bindtap="onHideCreateForm">✕</text>
+      </view>
+
+      <scroll-view class="form-scroll" scroll-y="true">
+        <!-- 标题 -->
+        <view class="form-group">
+          <text class="form-label">标题 *</text>
+          <input
+            class="form-input"
+            placeholder="请输入文章标题"
+            value="{{form.title}}"
+            bindinput="onFormInput"
+            data-field="title"
+            maxlength="100"
+          />
+        </view>
+
+        <!-- 摘要 -->
+        <view class="form-group">
+          <text class="form-label">摘要</text>
+          <textarea
+            class="form-textarea form-textarea--sm"
+            placeholder="请输入文章摘要（选填）"
+            value="{{form.summary}}"
+            bindinput="onFormInput"
+            data-field="summary"
+            maxlength="200"
+            auto-height="true"
+          />
+        </view>
+
+        <!-- 内容 -->
+        <view class="form-group">
+          <text class="form-label">内容 *</text>
+          <textarea
+            class="form-textarea"
+            placeholder="请输入文章正文内容"
+            value="{{form.content}}"
+            bindinput="onFormInput"
+            data-field="content"
+            maxlength="10000"
+          />
+        </view>
+
+        <!-- 封面图 -->
+        <view class="form-group">
+          <text class="form-label">封面图</text>
+          <view wx:if="{{form.coverImage}}" class="cover-preview">
+            <image class="cover-image" src="{{form.coverImage}}" mode="aspectFill" />
+            <text class="cover-change" bindtap="onChooseCover">更换</text>
+          </view>
+          <view wx:else class="cover-upload" bindtap="onChooseCover">
+            <text class="cover-upload-text">+ 上传封面图</text>
+          </view>
+        </view>
+
+        <!-- 来源 -->
+        <view class="form-group">
+          <text class="form-label">来源</text>
+          <input
+            class="form-input"
+            placeholder="文章来源（选填）"
+            value="{{form.source}}"
+            bindinput="onFormInput"
+            data-field="source"
+            maxlength="50"
+          />
+        </view>
+
+        <!-- 分类 -->
+        <view class="form-group">
+          <text class="form-label">分类</text>
+          <picker
+            mode="selector"
+            range="{{categoryOptions}}"
+            range-key="name"
+            value="{{form.categoryIndex}}"
+            bindchange="onCategoryChange"
+          >
+            <view class="form-picker">
+              <text class="form-picker-text">{{categoryOptions[form.categoryIndex].name}}</text>
+              <text class="form-picker-arrow">▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 提交按钮 -->
+        <view class="form-submit" bindtap="onSubmitArticle">
+          <text class="form-submit-text">发布文章</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

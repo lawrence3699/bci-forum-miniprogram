@@ -1,0 +1,11 @@
+<!--
+  category-pill 分类标签
+  圆角彩色标签，颜色根据分类自动映射
+-->
+<view
+  class="pill pill-{{size}}"
+  style="color: {{color}}; background-color: {{bgColor}};"
+  bind:tap="onTap"
+>
+  <text class="pill-text">{{name}}</text>
+</view>

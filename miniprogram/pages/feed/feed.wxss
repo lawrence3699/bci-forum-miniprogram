@@ -1,0 +1,80 @@
+/**
+ * 动态页样式
+ */
+
+.page-feed {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-bottom: 120rpx;
+}
+
+/* 分类筛选栏 */
+.category-scroll {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-card-bg);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.category-list {
+  display: inline-flex;
+  padding: var(--spacing-sm) var(--spacing-md);
+  gap: var(--spacing-xs);
+}
+
+.category-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  min-height: 64rpx;
+  flex-shrink: 0;
+}
+
+.category-chip--active {
+  background-color: var(--color-primary);
+}
+
+.category-chip-text {
+  font-size: var(--font-caption);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.category-chip--active .category-chip-text {
+  color: #FFFFFF;
+}
+
+/* 帖子列表 */
+.post-list {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.post-list-item {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-sm);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* 骨架屏列表 */
+.skeleton-list {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* 加载更多 */
+.loading-more {
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing-lg) 0;
+}
+
+.loading-more-text {
+  font-size: var(--font-caption);
+  color: var(--color-text-secondary);
+}

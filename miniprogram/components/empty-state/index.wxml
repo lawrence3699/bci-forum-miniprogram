@@ -1,0 +1,8 @@
+<!--
+  empty-state 空状态
+  居中图标 + 提示信息
+-->
+<view class="empty-state flex-center flex-col">
+  <text class="empty-icon">{{icon}}</text>
+  <text class="empty-message text-secondary">{{displayMessage}}</text>
+</view>

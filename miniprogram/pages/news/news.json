@@ -1,0 +1,9 @@
+{
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "article-card": "../../components/article-card/index",
+    "loading-skeleton": "../../components/loading-skeleton/index",
+    "empty-state": "../../components/empty-state/index"
+  }
+}

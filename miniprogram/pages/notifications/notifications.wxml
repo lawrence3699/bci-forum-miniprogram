@@ -1,0 +1,67 @@
+<!--
+  通知页 — 通知列表
+  骨架屏 / 通知卡片列表 / 空状态
+-->
+<view class="page-notifications">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-header-title">通知</text>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton-list">
+    <loading-skeleton type="notification" count="6" />
+  </view>
+
+  <!-- 通知列表 -->
+  <view wx:elif="{{!isEmpty}}" class="notification-list">
+    <view
+      wx:for="{{notifications}}"
+      wx:key="_id"
+      class="notification-item {{item.isRead ? '' : 'notification-item--unread'}}"
+      bindtap="onNotificationTap"
+      data-index="{{index}}"
+    >
+      <!-- 未读指示点 -->
+      <view wx:if="{{!item.isRead}}" class="unread-dot"></view>
+
+      <!-- 头像 -->
+      <image
+        class="notification-avatar"
+        src="{{item.actorAvatarUrl || '/images/default-avatar.png'}}"
+        mode="aspectFill"
+      />
+
+      <!-- 内容区 -->
+      <view class="notification-content">
+        <view class="notification-header">
+          <text class="notification-actor">{{item.actorNickName || '用户'}}</text>
+          <text class="notification-time">{{item.timeText}}</text>
+        </view>
+        <text class="notification-action">{{item.actionText}}</text>
+        <view wx:if="{{item.snippet}}" class="notification-snippet">
+          <text class="notification-snippet-text">{{item.snippet}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loadingMore}}" class="loading-more">
+      <text class="loading-more-text">加载中...</text>
+    </view>
+    <view wx:elif="{{!hasMore}}" class="loading-more">
+      <text class="loading-more-text">没有更多了</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:else
+    icon="🔔"
+    title="暂无通知"
+    description="新的互动消息将在这里显示"
+  />
+
+  <!-- 底部安全区 -->
+  <view class="safe-bottom"></view>
+</view>

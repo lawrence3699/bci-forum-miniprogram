@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "category-pill": "../category-pill/index"
+  }
+}

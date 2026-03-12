@@ -1,0 +1,91 @@
+<!--
+  个人中心页
+  未登录：登录引导 / 已登录：用户信息 + 功能菜单
+-->
+<view class="page-profile">
+
+  <!-- 未登录状态 -->
+  <view wx:if="{{!isLoggedIn}}" class="login-section">
+    <view class="login-card">
+      <view class="login-icon-wrapper">
+        <text class="login-icon">&#x1F9E0;</text>
+      </view>
+      <text class="login-title">欢迎来到脑健康论坛</text>
+      <text class="login-desc text-secondary">登录后可发帖、评论、收藏</text>
+      <button
+        class="login-btn btn-primary"
+        bindtap="onLogin"
+        loading="{{loginLoading}}"
+        disabled="{{loginLoading}}"
+      >
+        微信登录
+      </button>
+    </view>
+  </view>
+
+  <!-- 已登录状态 -->
+  <block wx:else>
+    <!-- 用户信息卡片 -->
+    <view class="profile-header">
+      <view class="profile-bg"></view>
+      <view class="profile-info">
+        <image
+          class="profile-avatar"
+          src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"
+          mode="aspectFill"
+        />
+        <view class="profile-details">
+          <view class="profile-name-row flex items-center">
+            <text class="profile-nickname">{{userInfo.nickName || '匿名用户'}}</text>
+            <user-badge wx:if="{{isAdmin}}" user="{{userInfo}}" />
+          </view>
+          <text class="profile-bio text-secondary" wx:if="{{userInfo.bio}}">
+            {{userInfo.bio}}
+          </text>
+          <text class="profile-bio text-secondary" wx:else>
+            这个人很懒，什么都没写
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能菜单 -->
+    <view class="menu-section">
+      <view class="menu-card card">
+        <view
+          wx:for="{{menuItems}}"
+          wx:key="key"
+          class="menu-item flex-between"
+          bindtap="onMenuTap"
+          data-route="{{item.route}}"
+        >
+          <view class="menu-item-left flex items-center">
+            <text class="menu-icon">{{item.icon}}</text>
+            <text class="menu-label">{{item.label}}</text>
+          </view>
+          <text class="menu-arrow text-secondary">&#x276F;</text>
+        </view>
+      </view>
+
+      <!-- 管理员入口 -->
+      <view wx:if="{{isAdmin}}" class="menu-card card">
+        <view class="menu-item flex-between" bindtap="onAdminTap">
+          <view class="menu-item-left flex items-center">
+            <text class="menu-icon">&#x2699;&#xFE0F;</text>
+            <text class="menu-label">管理后台</text>
+          </view>
+          <text class="menu-arrow text-secondary">&#x276F;</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-section">
+      <view class="logout-btn" bindtap="onLogout">
+        <text class="logout-text">退出登录</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="safe-bottom"></view>
+</view>

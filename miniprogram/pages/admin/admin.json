@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "管理后台",
+  "usingComponents": {
+    "loading-skeleton": "../../components/loading-skeleton/index",
+    "empty-state": "../../components/empty-state/index"
+  }
+}

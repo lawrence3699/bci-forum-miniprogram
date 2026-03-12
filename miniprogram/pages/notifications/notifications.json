@@ -1,0 +1,8 @@
+{
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "loading-skeleton": "../../components/loading-skeleton/index",
+    "empty-state": "../../components/empty-state/index"
+  }
+}

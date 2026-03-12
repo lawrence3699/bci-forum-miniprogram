@@ -1,0 +1,36 @@
+<!--
+  comment-input 评论输入框
+  底部固定，含遮罩层
+-->
+<view wx:if="{{visible}}" class="comment-input-wrapper">
+  <!-- 遮罩 -->
+  <view class="mask" bind:tap="onTapMask" />
+
+  <!-- 输入区域 -->
+  <view class="input-bar safe-bottom">
+    <view class="input-container flex items-center">
+      <textarea
+        class="input-textarea flex-1"
+        value="{{content}}"
+        placeholder="{{placeholder}}"
+        maxlength="{{maxLength}}"
+        focus="{{isFocused}}"
+        auto-height
+        show-confirm-bar="{{false}}"
+        adjust-position="{{true}}"
+        bindinput="onInput"
+        bindfocus="onFocus"
+        bindblur="onBlur"
+      />
+      <view
+        class="send-btn {{content.length > 0 ? 'active' : ''}}"
+        bind:tap="onSubmit"
+      >
+        <text class="send-text">发送</text>
+      </view>
+    </view>
+    <view class="char-count text-caption-sm text-secondary">
+      {{content.length}}/{{maxLength}}
+    </view>
+  </view>
+</view>

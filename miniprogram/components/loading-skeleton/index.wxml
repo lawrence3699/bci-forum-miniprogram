@@ -1,0 +1,67 @@
+<!--
+  loading-skeleton 加载骨架屏
+  支持 post / article / comment 三种类型
+-->
+
+<!-- 帖子骨架屏 -->
+<block wx:if="{{type === 'post'}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="*this"
+    class="skeleton-card card"
+  >
+    <view class="flex items-center mb-sm">
+      <view class="sk-avatar sk-pulse" />
+      <view class="sk-name sk-pulse ml-sm" />
+      <view class="flex-1" />
+      <view class="sk-tag sk-pulse" />
+    </view>
+    <view class="sk-line sk-pulse mb-xs" />
+    <view class="sk-line-short sk-pulse mb-sm" />
+    <view class="sk-image-row flex mb-sm">
+      <view class="sk-image sk-pulse" />
+      <view class="sk-image sk-pulse" />
+      <view class="sk-image sk-pulse" />
+    </view>
+    <view class="flex-between">
+      <view class="sk-action sk-pulse" />
+      <view class="sk-action sk-pulse" />
+      <view class="sk-action sk-pulse" />
+    </view>
+  </view>
+</block>
+
+<!-- 文章骨架屏 -->
+<block wx:elif="{{type === 'article'}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="*this"
+    class="skeleton-article card flex"
+  >
+    <view class="flex-1">
+      <view class="sk-title sk-pulse mb-xs" />
+      <view class="sk-title-short sk-pulse mb-sm" />
+      <view class="flex items-center">
+        <view class="sk-source sk-pulse" />
+        <view class="sk-date sk-pulse ml-sm" />
+      </view>
+    </view>
+    <view class="sk-thumb sk-pulse ml-sm" />
+  </view>
+</block>
+
+<!-- 评论骨架屏 -->
+<block wx:elif="{{type === 'comment'}}">
+  <view
+    wx:for="{{items}}"
+    wx:key="*this"
+    class="skeleton-comment flex mb-md"
+  >
+    <view class="sk-avatar-sm sk-pulse" />
+    <view class="flex-1 ml-sm">
+      <view class="sk-name-sm sk-pulse mb-xs" />
+      <view class="sk-line sk-pulse mb-xs" />
+      <view class="sk-line-half sk-pulse" />
+    </view>
+  </view>
+</block>

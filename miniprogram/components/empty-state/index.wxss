@@ -1,0 +1,21 @@
+/**
+ * empty-state 空状态样式
+ */
+
+.empty-state {
+  padding: var(--spacing-xxl) var(--spacing-lg);
+  min-height: 400rpx;
+}
+
+.empty-icon {
+  font-size: 96rpx;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-md);
+}
+
+.empty-message {
+  font-size: var(--font-body);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 480rpx;
+}

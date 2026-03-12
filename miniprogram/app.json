@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/feed/feed",
+    "pages/news/news",
+    "pages/notifications/notifications",
+    "pages/profile/profile",
+    "pages/create/create",
+    "pages/post-detail/post-detail",
+    "pages/news/article-detail/article-detail",
+    "pages/category/category",
+    "pages/search/search",
+    "pages/profile/edit-profile/edit-profile",
+    "pages/profile/my-posts/my-posts",
+    "pages/profile/my-collections/my-collections",
+    "pages/profile/my-comments/my-comments",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#2B6CB0",
+    "navigationBarTitleText": "脑健康论坛",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F7FAFC"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#718096",
+    "selectedColor": "#2B6CB0",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/feed/feed",
+        "text": "动态",
+        "iconPath": "images/tab-feed.png",
+        "selectedIconPath": "images/tab-feed-active.png"
+      },
+      {
+        "pagePath": "pages/news/news",
+        "text": "资讯",
+        "iconPath": "images/tab-news.png",
+        "selectedIconPath": "images/tab-news-active.png"
+      },
+      {
+        "pagePath": "pages/notifications/notifications",
+        "text": "通知",
+        "iconPath": "images/tab-notify.png",
+        "selectedIconPath": "images/tab-notify-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

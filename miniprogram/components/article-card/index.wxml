@@ -1,0 +1,40 @@
+<!--
+  article-card 文章卡片
+  水平布局，左侧文字信息，右侧缩略图
+-->
+<view class="article-card card flex" bind:tap="onTap">
+  <!-- 左侧：标题 + 来源 + 日期 -->
+  <view class="article-info flex-1 flex-col">
+    <text class="article-title text-clamp-2 text-bold">
+      {{article.title}}
+    </text>
+    <view class="article-meta flex items-center mt-sm">
+      <text class="meta-source text-caption text-secondary">
+        {{article.source || '论坛资讯'}}
+      </text>
+      <text class="meta-dot text-caption text-secondary">&middot;</text>
+      <text class="meta-date text-caption text-secondary">
+        {{formattedDate}}
+      </text>
+      <text
+        wx:if="{{article.readCount}}"
+        class="meta-dot text-caption text-secondary"
+      >&middot;</text>
+      <text
+        wx:if="{{article.readCount}}"
+        class="meta-reads text-caption text-secondary"
+      >
+        {{article.readCount}}阅读
+      </text>
+    </view>
+  </view>
+
+  <!-- 右侧：缩略图 -->
+  <image
+    wx:if="{{article.coverUrl}}"
+    class="article-thumb ml-sm"
+    src="{{article.coverUrl}}"
+    mode="aspectFill"
+    lazy-load
+  />
+</view>

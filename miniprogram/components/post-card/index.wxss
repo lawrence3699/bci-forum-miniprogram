@@ -1,0 +1,91 @@
+/**
+ * post-card 帖子卡片样式
+ */
+
+.post-card {
+  padding: var(--spacing-lg);
+}
+
+.author-name {
+  font-size: var(--font-body);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-time {
+  flex-shrink: 0;
+}
+
+.content-text {
+  font-size: var(--font-body);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+
+/* 图片网格 */
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.grid-image {
+  border-radius: var(--radius-sm);
+  background-color: var(--color-border);
+}
+
+.grid-image-1 {
+  width: 100%;
+  height: 360rpx;
+}
+
+.grid-image-2 {
+  width: calc(50% - 4rpx);
+  height: 240rpx;
+}
+
+.grid-image-3 {
+  width: calc(33.33% - 6rpx);
+  height: 200rpx;
+}
+
+.grid-image-4 {
+  width: calc(50% - 4rpx);
+  height: 200rpx;
+}
+
+.image-more {
+  width: calc(50% - 4rpx);
+  height: 200rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-sm);
+}
+
+/* 操作栏 */
+.action-bar {
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+.action-item {
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.action-icon {
+  font-size: var(--font-subtitle);
+  color: var(--color-text-secondary);
+}
+
+.action-icon.active {
+  color: var(--color-danger);
+}
+
+.action-count {
+  min-width: 32rpx;
+}

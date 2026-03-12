@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "发帖",
+  "usingComponents": {
+    "category-pill": "../../components/category-pill/index",
+    "image-uploader": "../../components/image-uploader/index"
+  }
+}

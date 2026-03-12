@@ -1,0 +1,22 @@
+<!--
+  user-badge 用户徽章
+  头像 + 昵称，管理员显示管理标识
+-->
+<view class="user-badge flex items-center" bind:tap="onTap">
+  <view class="avatar-wrapper">
+    <image
+      class="avatar-sm"
+      src="{{user.avatarUrl || '/images/default-avatar.png'}}"
+      mode="aspectFill"
+    />
+    <view wx:if="{{isAdmin}}" class="admin-icon flex-center">
+      <text class="admin-icon-text">&#x2605;</text>
+    </view>
+  </view>
+  <text class="nickname ml-sm text-ellipsis">
+    {{user.nickName || '匿名用户'}}
+  </text>
+  <view wx:if="{{isAdmin}}" class="admin-tag ml-sm">
+    <text class="admin-tag-text">管理员</text>
+  </view>
+</view>

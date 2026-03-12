@@ -1,0 +1,31 @@
+{
+  "name": "bci-forum-miniprogram",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest --verbose",
+    "test:coverage": "jest --coverage --verbose"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "jest": {
+    "rootDir": ".",
+    "roots": ["<rootDir>/miniprogram", "<rootDir>/cloudfunctions"],
+    "testMatch": [
+      "<rootDir>/miniprogram/__tests__/**/*.test.js",
+      "<rootDir>/cloudfunctions/__tests__/**/*.test.js"
+    ],
+    "collectCoverageFrom": [
+      "<rootDir>/miniprogram/config/**/*.js",
+      "<rootDir>/miniprogram/utils/**/*.js",
+      "<rootDir>/miniprogram/behaviors/**/*.js",
+      "!<rootDir>/miniprogram/utils/admin-article.js"
+    ]
+  },
+  "devDependencies": {
+    "jest": "^30.3.0"
+  }
+}

@@ -1,0 +1,66 @@
+/**
+ * search-bar 搜索栏样式
+ */
+
+.search-bar {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  height: 72rpx;
+}
+
+.search-icon-wrapper {
+  width: 48rpx;
+  height: 48rpx;
+  flex-shrink: 0;
+}
+
+.search-icon {
+  font-size: var(--font-body);
+  line-height: 1;
+}
+
+.search-input {
+  font-size: var(--font-body);
+  color: var(--color-text-primary);
+  padding: 0 var(--spacing-xs);
+  height: 48rpx;
+  line-height: 48rpx;
+}
+
+.search-placeholder {
+  color: var(--color-text-secondary);
+  font-size: var(--font-body);
+}
+
+.clear-btn {
+  width: 88rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear-btn-inner {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear-btn:active {
+  background-color: var(--color-text-secondary);
+}
+
+.clear-icon {
+  font-size: var(--font-subtitle);
+  color: var(--color-text-secondary);
+  line-height: 1;
+}

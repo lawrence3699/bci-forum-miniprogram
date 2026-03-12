@@ -1,0 +1,34 @@
+/**
+ * 我的帖子页样式
+ */
+
+.page-my-posts {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding: var(--spacing-sm) var(--spacing-sm) 0;
+}
+
+.skeleton-list {
+  padding-top: var(--spacing-xs);
+}
+
+.post-list {
+  padding-bottom: var(--spacing-sm);
+}
+
+.post-list-item {
+  margin-bottom: var(--spacing-xs);
+}
+
+.loading-more {
+  padding: var(--spacing-lg) 0;
+  text-align: center;
+}
+
+.loading-more-text {
+  font-size: var(--font-caption);
+}
+
+.empty-wrapper {
+  padding-top: 200rpx;
+}

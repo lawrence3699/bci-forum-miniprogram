@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "post-card": "../../components/post-card/index",
+    "loading-skeleton": "../../components/loading-skeleton/index",
+    "empty-state": "../../components/empty-state/index",
+    "category-pill": "../../components/category-pill/index"
+  },
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

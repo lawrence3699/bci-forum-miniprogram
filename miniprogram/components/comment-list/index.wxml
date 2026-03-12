@@ -1,0 +1,62 @@
+<!--
+  comment-list 评论列表
+  支持加载骨架屏和回复操作
+-->
+
+<!-- 骨架屏 -->
+<view wx:if="{{loading}}" class="skeleton-list">
+  <view
+    wx:for="{{skeletonItems}}"
+    wx:key="*this"
+    class="skeleton-item flex"
+  >
+    <view class="skeleton-avatar skeleton-pulse" />
+    <view class="skeleton-body flex-1 ml-sm">
+      <view class="skeleton-name skeleton-pulse" />
+      <view class="skeleton-text skeleton-pulse" />
+      <view class="skeleton-text-short skeleton-pulse" />
+    </view>
+  </view>
+</view>
+
+<!-- 评论列表 -->
+<view wx:else class="comment-list">
+  <view
+    wx:for="{{comments}}"
+    wx:key="_id"
+    class="comment-item flex"
+  >
+    <image
+      class="avatar-sm"
+      src="{{item.authorAvatarUrl || '/images/default-avatar.png'}}"
+      mode="aspectFill"
+    />
+    <view class="comment-body flex-1 ml-sm">
+      <view class="comment-header flex-between">
+        <text class="comment-author text-bold">{{item.authorName || '匿名用户'}}</text>
+        <text class="text-caption text-secondary">
+          {{item.relativeTime || ''}}
+        </text>
+      </view>
+
+      <!-- 回复引用 -->
+      <view wx:if="{{item.replyTo}}" class="reply-quote mt-sm">
+        <text class="text-caption text-secondary">
+          回复 @{{item.replyToName}}：{{item.replyToContent}}
+        </text>
+      </view>
+
+      <text class="comment-content mt-sm">{{item.content}}</text>
+
+      <view class="comment-actions mt-sm">
+        <view
+          class="reply-btn"
+          data-comment="{{item}}"
+          bind:tap="onTapReply"
+        >
+          <text class="text-caption text-secondary">回复</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

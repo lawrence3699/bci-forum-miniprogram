@@ -1,0 +1,163 @@
+/**
+ * 编辑资料页样式
+ */
+
+.page-edit-profile {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-bottom: var(--spacing-xxl);
+}
+
+/* ===== 头像区域 ===== */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xl) 0 var(--spacing-lg);
+  background-color: var(--color-card-bg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.avatar-wrapper {
+  position: relative;
+  width: 180rpx;
+  height: 180rpx;
+  margin-bottom: var(--spacing-sm);
+}
+
+.edit-avatar {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border);
+}
+
+.avatar-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60rpx;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 0 0 90rpx 90rpx;
+}
+
+.avatar-overlay-text {
+  font-size: var(--font-caption);
+  color: #ffffff;
+}
+
+.avatar-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius-pill);
+}
+
+.avatar-loading-text {
+  font-size: var(--font-caption);
+  color: #ffffff;
+}
+
+.avatar-hint {
+  font-size: var(--font-caption);
+}
+
+/* ===== 表单区域 ===== */
+.form-section {
+  padding: 0 var(--spacing-lg);
+}
+
+.form-card {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: var(--spacing-sm);
+}
+
+.form-item {
+  padding: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+}
+
+.form-item--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.form-label {
+  font-size: var(--font-body);
+  font-weight: 500;
+  color: var(--color-text-primary);
+  width: 140rpx;
+  flex-shrink: 0;
+}
+
+.form-item--vertical .form-label {
+  width: auto;
+  margin-bottom: var(--spacing-sm);
+}
+
+.form-input-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  flex: 1;
+  font-size: var(--font-body);
+  color: var(--color-text-primary);
+  height: 56rpx;
+}
+
+.form-placeholder {
+  color: var(--color-text-secondary);
+  font-size: var(--font-body);
+}
+
+.form-counter {
+  flex-shrink: 0;
+  margin-left: var(--spacing-sm);
+}
+
+.form-textarea-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.form-textarea {
+  width: 100%;
+  font-size: var(--font-body);
+  color: var(--color-text-primary);
+  min-height: 160rpx;
+  line-height: 1.6;
+}
+
+.form-textarea-wrapper .form-counter {
+  text-align: right;
+  display: block;
+  margin-top: var(--spacing-xs);
+  margin-left: 0;
+}
+
+/* ===== 保存按钮 ===== */
+.save-section {
+  padding: var(--spacing-xl) var(--spacing-lg) 0;
+}
+
+.save-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: var(--font-subtitle);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+}
+
+.save-btn--disabled {
+  opacity: 0.5;
+}

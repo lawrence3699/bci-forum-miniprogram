@@ -1,0 +1,63 @@
+<!--
+  动态页 — 帖子列表
+  分类筛选栏 + 帖子卡片列表 + 骨架屏 / 空状态
+-->
+<view class="page-feed">
+  <!-- 分类筛选栏 -->
+  <scroll-view class="category-scroll" scroll-x="true" enhanced="true" show-scrollbar="{{false}}">
+    <view class="category-list">
+      <view
+        class="category-chip {{selectedCategory === '' ? 'category-chip--active' : ''}}"
+        bindtap="onCategoryTap"
+        data-category=""
+      >
+        <text class="category-chip-text">全部</text>
+      </view>
+      <view
+        wx:for="{{categoryList}}"
+        wx:key="key"
+        class="category-chip {{selectedCategory === item.key ? 'category-chip--active' : ''}}"
+        bindtap="onCategoryTap"
+        data-category="{{item.key}}"
+      >
+        <text class="category-chip-text">{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton-list">
+    <loading-skeleton type="post" count="3" />
+  </view>
+
+  <!-- 帖子列表 -->
+  <view wx:elif="{{!isEmpty}}" class="post-list">
+    <view class="post-list-item" wx:for="{{posts}}" wx:key="_id">
+      <post-card
+        post="{{item}}"
+        bind:tap="onPostTap"
+        bind:like="onPostLike"
+        bind:collect="onPostCollect"
+        bind:comment="onPostComment"
+      />
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loadingMore}}" class="loading-more">
+      <text class="loading-more-text">加载中...</text>
+    </view>
+    <view wx:elif="{{!hasMore}}" class="loading-more">
+      <text class="loading-more-text">没有更多了</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <empty-state
+    wx:else
+    type="no-posts"
+    message="{{selectedCategory ? '该分类下暂无帖子，换个分类看看？' : ''}}"
+  />
+
+  <!-- 底部安全区 -->
+  <view class="safe-bottom"></view>
+</view>

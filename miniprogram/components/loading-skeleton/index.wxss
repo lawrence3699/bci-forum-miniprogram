@@ -1,0 +1,122 @@
+/**
+ * loading-skeleton 加载骨架屏样式
+ */
+
+@keyframes skeletonPulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.sk-pulse {
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+  background-color: var(--color-border);
+}
+
+/* 帖子骨架 */
+.skeleton-card {
+  padding: var(--spacing-lg);
+}
+
+.sk-avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.sk-name {
+  width: 140rpx;
+  height: 28rpx;
+  border-radius: var(--radius-sm);
+}
+
+.sk-tag {
+  width: 100rpx;
+  height: 32rpx;
+  border-radius: var(--radius-pill);
+}
+
+.sk-line {
+  width: 100%;
+  height: 28rpx;
+  border-radius: var(--radius-sm);
+}
+
+.sk-line-short {
+  width: 70%;
+  height: 28rpx;
+  border-radius: var(--radius-sm);
+}
+
+.sk-line-half {
+  width: 50%;
+  height: 24rpx;
+  border-radius: var(--radius-sm);
+}
+
+.sk-image-row {
+  gap: var(--spacing-xs);
+}
+
+.sk-image {
+  flex: 1;
+  height: 160rpx;
+  border-radius: var(--radius-sm);
+}
+
+.sk-action {
+  width: 100rpx;
+  height: 28rpx;
+  border-radius: var(--radius-sm);
+}
+
+/* 文章骨架 */
+.skeleton-article {
+  padding: var(--spacing-md);
+}
+
+.sk-title {
+  width: 100%;
+  height: 32rpx;
+  border-radius: var(--radius-sm);
+}
+
+.sk-title-short {
+  width: 60%;
+  height: 32rpx;
+  border-radius: var(--radius-sm);
+}
+
+.sk-source {
+  width: 80rpx;
+  height: 24rpx;
+  border-radius: var(--radius-sm);
+}
+
+.sk-date {
+  width: 120rpx;
+  height: 24rpx;
+  border-radius: var(--radius-sm);
+}
+
+.sk-thumb {
+  width: 180rpx;
+  height: 120rpx;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+/* 评论骨架 */
+.sk-avatar-sm {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.sk-name-sm {
+  width: 100rpx;
+  height: 24rpx;
+  border-radius: var(--radius-sm);
+}

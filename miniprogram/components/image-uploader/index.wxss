@@ -1,0 +1,63 @@
+/**
+ * image-uploader 图片上传器样式
+ */
+
+.image-grid {
+  gap: var(--spacing-sm);
+}
+
+.image-item {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-border);
+}
+
+.delete-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56rpx;
+  height: 56rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-bottom-left-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-icon {
+  color: #FFFFFF;
+  font-size: var(--font-subtitle);
+  line-height: 1;
+}
+
+.add-btn {
+  width: 200rpx;
+  height: 200rpx;
+  border: 2rpx dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+}
+
+.add-btn:active {
+  background-color: var(--color-border);
+}
+
+.add-icon {
+  font-size: 56rpx;
+  color: var(--color-text-secondary);
+  line-height: 1;
+  margin-bottom: var(--spacing-xs);
+}
+
+.add-text {
+  line-height: 1.2;
+}

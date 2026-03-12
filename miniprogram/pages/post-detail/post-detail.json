@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "帖子详情",
+  "usingComponents": {
+    "category-pill": "../../components/category-pill/index",
+    "comment-list": "../../components/comment-list/index",
+    "comment-input": "../../components/comment-input/index",
+    "loading-skeleton": "../../components/loading-skeleton/index",
+    "user-badge": "../../components/user-badge/index"
+  }
+}

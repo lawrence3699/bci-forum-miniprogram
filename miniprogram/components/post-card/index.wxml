@@ -1,0 +1,70 @@
+<!--
+  post-card 帖子卡片
+  显示帖子摘要信息，支持点赞/收藏/评论操作
+-->
+<view class="post-card card" bind:tap="onTapCard">
+  <!-- 头部：作者信息 + 分类 -->
+  <view class="header flex-between">
+    <view class="author-info flex items-center">
+      <image
+        class="avatar-sm"
+        src="{{post.authorAvatarUrl || '/images/default-avatar.png'}}"
+        mode="aspectFill"
+      />
+      <text class="author-name ml-sm">{{post.authorName || '匿名用户'}}</text>
+      <text class="post-time ml-sm text-secondary text-caption">{{relativeTime}}</text>
+    </view>
+    <category-pill category="{{post.category}}" size="small" />
+  </view>
+
+  <!-- 内容预览 -->
+  <view class="content-area mt-sm">
+    <text class="content-text text-clamp-2">{{post.content}}</text>
+  </view>
+
+  <!-- 图片网格 -->
+  <view
+    wx:if="{{post.images && post.images.length > 0}}"
+    class="image-grid mt-sm"
+  >
+    <image
+      wx:for="{{post.images}}"
+      wx:key="*this"
+      wx:if="{{index < 4}}"
+      class="grid-image grid-image-{{post.images.length >= 4 ? 4 : post.images.length}}"
+      src="{{item}}"
+      mode="aspectFill"
+      lazy-load
+    />
+    <view
+      wx:if="{{post.images.length > 4}}"
+      class="image-more flex-center"
+    >
+      <text class="text-white text-body">+{{post.images.length - 4}}</text>
+    </view>
+  </view>
+
+  <!-- 操作栏 -->
+  <view class="action-bar flex-between mt-sm">
+    <view class="action-item flex items-center" catch:tap="onTapLike">
+      <text class="action-icon {{post.isLiked ? 'active' : ''}}">&#x2764;</text>
+      <text class="action-count ml-sm text-caption text-secondary">
+        {{post.likeCount || 0}}
+      </text>
+    </view>
+
+    <view class="action-item flex items-center" catch:tap="onTapComment">
+      <text class="action-icon">&#x1F4AC;</text>
+      <text class="action-count ml-sm text-caption text-secondary">
+        {{post.commentCount || 0}}
+      </text>
+    </view>
+
+    <view class="action-item flex items-center" catch:tap="onTapCollect">
+      <text class="action-icon {{post.isCollected ? 'active' : ''}}">&#x2B50;</text>
+      <text class="action-count ml-sm text-caption text-secondary">
+        {{post.collectCount || 0}}
+      </text>
+    </view>
+  </view>
+</view>

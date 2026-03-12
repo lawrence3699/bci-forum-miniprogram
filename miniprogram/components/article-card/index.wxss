@@ -1,0 +1,43 @@
+/**
+ * article-card 文章卡片样式
+ */
+
+.article-card {
+  padding: var(--spacing-md);
+  align-items: flex-start;
+}
+
+.article-card:active {
+  background-color: var(--color-bg);
+}
+
+.article-info {
+  justify-content: space-between;
+  min-height: 120rpx;
+}
+
+.article-title {
+  font-size: var(--font-body);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.article-meta {
+  gap: var(--spacing-xs);
+}
+
+.meta-source {
+  font-weight: 500;
+}
+
+.meta-dot {
+  margin: 0 2rpx;
+}
+
+.article-thumb {
+  width: 180rpx;
+  height: 120rpx;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-border);
+  flex-shrink: 0;
+}

@@ -1,0 +1,36 @@
+/**
+ * notification-dot 通知红点样式
+ */
+
+.badge-wrapper {
+  display: inline-block;
+  position: relative;
+}
+
+.badge {
+  background-color: var(--color-danger);
+  border: 2rpx solid var(--color-card-bg);
+}
+
+.badge-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: var(--radius-pill);
+}
+
+.badge-count {
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: var(--radius-pill);
+  padding: 0 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-text {
+  font-size: 20rpx;
+  color: #FFFFFF;
+  line-height: 1;
+  white-space: nowrap;
+}

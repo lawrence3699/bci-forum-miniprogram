@@ -1,0 +1,155 @@
+<!--
+  帖子详情页
+  帖子内容 + 互动操作 + 评论列表 + 评论输入
+-->
+<view class="page-post-detail">
+  <!-- 骨架屏 -->
+  <view wx:if="{{loading}}" class="skeleton-wrapper">
+    <loading-skeleton type="post" count="1" />
+    <loading-skeleton type="comment" count="3" />
+  </view>
+
+  <!-- 帖子内容 -->
+  <view wx:elif="{{post}}" class="post-content-wrapper">
+    <!-- 作者信息 -->
+    <view class="post-header card">
+      <view class="author-row flex items-center">
+        <user-badge user="{{post.author}}" />
+        <text class="post-time text-caption text-secondary ml-sm">{{post.timeText}}</text>
+      </view>
+
+      <!-- 分类标签 -->
+      <view wx:if="{{post.category}}" class="category-row">
+        <category-pill category="{{post.category}}" size="small" />
+      </view>
+
+      <!-- 正文内容 -->
+      <view class="post-body">
+        <text class="post-text" user-select="true">{{post.content}}</text>
+      </view>
+
+      <!-- 图片列表 -->
+      <view wx:if="{{post.images && post.images.length > 0}}" class="image-gallery">
+        <view
+          class="gallery-grid gallery-grid--{{post.images.length >= 3 ? 'multi' : post.images.length === 2 ? 'double' : 'single'}}"
+        >
+          <image
+            wx:for="{{post.images}}"
+            wx:key="*this"
+            class="gallery-image"
+            src="{{item}}"
+            mode="{{post.images.length === 1 ? 'widthFix' : 'aspectFill'}}"
+            data-url="{{item}}"
+            bind:tap="onImageTap"
+          />
+        </view>
+      </view>
+
+      <!-- 统计信息 -->
+      <view class="post-stats flex items-center">
+        <text class="stat-item text-caption text-secondary">
+          {{readCount}}次阅读
+        </text>
+        <text class="stat-dot text-secondary">&#183;</text>
+        <text class="stat-item text-caption text-secondary">
+          {{commentCount}}条评论
+        </text>
+      </view>
+    </view>
+
+    <!-- 互动操作栏 -->
+    <view class="action-bar card flex-between">
+      <view class="action-item flex-center" bind:tap="onLikeTap">
+        <text class="action-icon {{isLiked ? 'action-icon--active' : ''}}">
+          {{isLiked ? '&#10084;' : '&#9825;'}}
+        </text>
+        <text class="action-text {{isLiked ? 'action-text--active' : ''}}">
+          {{likeCount > 0 ? likeCount : '点赞'}}
+        </text>
+      </view>
+      <view class="action-item flex-center" bind:tap="onCollectTap">
+        <text class="action-icon {{isCollected ? 'action-icon--active' : ''}}">
+          {{isCollected ? '&#9733;' : '&#9734;'}}
+        </text>
+        <text class="action-text {{isCollected ? 'action-text--active' : ''}}">
+          {{collectCount > 0 ? collectCount : '收藏'}}
+        </text>
+      </view>
+      <view class="action-item flex-center" bind:tap="onCommentBarTap">
+        <text class="action-icon">&#128172;</text>
+        <text class="action-text">评论</text>
+      </view>
+      <view class="action-item flex-center" bind:tap="onReportTap">
+        <text class="action-icon">&#9888;</text>
+        <text class="action-text">举报</text>
+      </view>
+    </view>
+
+    <!-- 评论区标题 -->
+    <view class="comment-section-header flex-between">
+      <text class="text-subtitle text-bold">评论 ({{commentCount}})</text>
+    </view>
+
+    <!-- 评论列表 -->
+    <view class="comment-section">
+      <comment-list
+        comments="{{comments}}"
+        loading="{{commentLoading}}"
+        bind:reply="onCommentReply"
+      />
+
+      <!-- 自己的评论可删除 -->
+      <view wx:for="{{comments}}" wx:key="_id" class="comment-delete-area">
+        <view
+          wx:if="{{item.isOwner}}"
+          class="delete-comment-btn"
+          data-comment-id="{{item._id}}"
+          bind:tap="onCommentDelete"
+        >
+          <text class="text-caption text-danger">删除</text>
+        </view>
+      </view>
+
+      <!-- 加载更多评论 -->
+      <view wx:if="{{loadingMoreComments}}" class="loading-more">
+        <text class="text-caption text-secondary">加载中...</text>
+      </view>
+      <view wx:elif="{{!commentHasMore && comments.length > 0}}" class="loading-more">
+        <text class="text-caption text-secondary">没有更多评论了</text>
+      </view>
+
+      <!-- 暂无评论 -->
+      <view wx:if="{{!commentLoading && comments.length === 0}}" class="empty-comments flex-center flex-col">
+        <text class="empty-icon">&#128172;</text>
+        <text class="text-secondary">暂无评论，快来抢沙发吧</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部评论触发栏 -->
+  <view class="bottom-bar safe-bottom flex items-center" bind:tap="onCommentBarTap">
+    <view class="bottom-bar-input flex-1">
+      <text class="bottom-bar-placeholder text-secondary">写下你的评论...</text>
+    </view>
+    <view class="bottom-bar-actions flex items-center">
+      <view class="bottom-action" bind:tap="onLikeTap">
+        <text class="{{isLiked ? 'action-icon--active' : ''}}">
+          {{isLiked ? '&#10084;' : '&#9825;'}}
+        </text>
+      </view>
+      <view class="bottom-action" bind:tap="onCollectTap">
+        <text class="{{isCollected ? 'action-icon--active' : ''}}">
+          {{isCollected ? '&#9733;' : '&#9734;'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论输入框 -->
+  <comment-input
+    visible="{{showCommentInput}}"
+    placeholder="{{commentPlaceholder}}"
+    bind:submit="onCommentSubmit"
+    bind:close="onCommentClose"
+  />
+</view>

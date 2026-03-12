@@ -1,0 +1,41 @@
+<!--
+  image-uploader 图片上传器
+  网格展示已选图片，支持添加和删除
+-->
+<view class="uploader">
+  <view class="image-grid flex flex-wrap">
+    <!-- 已上传图片 -->
+    <view
+      wx:for="{{images}}"
+      wx:key="*this"
+      class="image-item"
+    >
+      <image
+        class="preview-image"
+        src="{{item}}"
+        mode="aspectFill"
+        data-url="{{item}}"
+        bind:tap="onPreview"
+      />
+      <view
+        class="delete-btn flex-center"
+        data-index="{{index}}"
+        catch:tap="onRemove"
+      >
+        <text class="delete-icon">&times;</text>
+      </view>
+    </view>
+
+    <!-- 添加按钮 -->
+    <view
+      wx:if="{{canAdd}}"
+      class="add-btn flex-center flex-col"
+      bind:tap="onAdd"
+    >
+      <text class="add-icon">+</text>
+      <text class="add-text text-caption text-secondary">
+        {{images.length}}/{{maxCount}}
+      </text>
+    </view>
+  </view>
+</view>

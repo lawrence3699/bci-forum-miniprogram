@@ -1,0 +1,9 @@
+<!--
+  notification-dot 通知红点
+  count > 0 显示红点/数字徽章
+-->
+<view wx:if="{{visible}}" class="badge-wrapper">
+  <view class="badge {{showCount ? 'badge-count' : 'badge-dot'}}">
+    <text wx:if="{{showCount}}" class="badge-text">{{displayText}}</text>
+  </view>
+</view>

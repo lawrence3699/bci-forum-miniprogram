@@ -1,0 +1,243 @@
+/**
+ * 全局样式
+ * 设计 Token + CSS 变量 + 工具类 + 全局重置
+ * 单位统一使用 rpx（1px 边框除外）
+ */
+
+/* ===== CSS 变量（设计 Token）===== */
+page {
+  /* 色彩 */
+  --color-primary: #2B6CB0;
+  --color-secondary: #319795;
+  --color-bg: #F7FAFC;
+  --color-card-bg: #FFFFFF;
+  --color-text-primary: #1A202C;
+  --color-text-secondary: #718096;
+  --color-danger: #E53E3E;
+  --color-success: #38A169;
+  --color-warning: #D69E2E;
+  --color-warning-bg: rgba(214, 158, 46, 0.15);
+  --color-border: #E2E8F0;
+
+  /* 间距 */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 48rpx;
+  --spacing-xxl: 64rpx;
+
+  /* 字号 */
+  --font-caption-sm: 22rpx;
+  --font-caption: 24rpx;
+  --font-body: 28rpx;
+  --font-subtitle: 32rpx;
+  --font-title: 36rpx;
+  --font-hero: 44rpx;
+
+  /* 圆角 */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-pill: 9999rpx;
+
+  /* 阴影 */
+  --shadow-card: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 4rpx 16rpx rgba(43, 108, 176, 0.3);
+  --shadow-modal: 0 8rpx 32rpx rgba(0, 0, 0, 0.12);
+
+  /* 页面基础 */
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: var(--font-body);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  line-height: 1.6;
+}
+
+/* ===== 全局重置 ===== */
+view, text, image, scroll-view, swiper {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: initial;
+  line-height: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+/* ===== 工具类 ===== */
+
+/* 弹性布局 */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.items-center {
+  align-items: center;
+}
+
+/* 间距 */
+.p-xs { padding: var(--spacing-xs); }
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+
+.px-sm { padding-left: var(--spacing-sm); padding-right: var(--spacing-sm); }
+.px-md { padding-left: var(--spacing-md); padding-right: var(--spacing-md); }
+.px-lg { padding-left: var(--spacing-lg); padding-right: var(--spacing-lg); }
+
+.py-sm { padding-top: var(--spacing-sm); padding-bottom: var(--spacing-sm); }
+.py-md { padding-top: var(--spacing-md); padding-bottom: var(--spacing-md); }
+
+.mb-xs { margin-bottom: var(--spacing-xs); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+
+.ml-sm { margin-left: var(--spacing-sm); }
+.mr-sm { margin-right: var(--spacing-sm); }
+
+/* 文字 */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-danger { color: var(--color-danger); }
+.text-success { color: var(--color-success); }
+.text-white { color: #FFFFFF; }
+
+.text-caption-sm { font-size: var(--font-caption-sm); }
+.text-caption { font-size: var(--font-caption); }
+.text-body { font-size: var(--font-body); }
+.text-subtitle { font-size: var(--font-subtitle); }
+.text-title { font-size: var(--font-title); }
+.text-hero { font-size: var(--font-hero); }
+
+.text-bold { font-weight: 600; }
+.text-center { text-align: center; }
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.text-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* 卡片 */
+.card {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* 分割线 */
+.divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: var(--spacing-sm) 0;
+}
+
+/* 头像 */
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border);
+}
+
+.avatar-sm {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border);
+}
+
+/* 按钮 */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-body);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+}
+
+.btn-outline {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-body);
+  text-align: center;
+  background-color: transparent;
+}
+
+/* 标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-caption);
+  line-height: 1.5;
+}
+
+/* 安全区域底部适配 */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

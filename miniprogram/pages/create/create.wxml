@@ -1,0 +1,85 @@
+<!--
+  发帖页
+  分类选择 + 内容编辑 + 图片上传 + 提交按钮
+-->
+<view class="page-create">
+  <!-- 分类选择 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="text-subtitle text-bold">选择分类</text>
+      <text class="required-mark">*</text>
+    </view>
+    <scroll-view
+      class="category-scroll"
+      scroll-x="true"
+      enhanced="true"
+      show-scrollbar="{{false}}"
+    >
+      <view class="category-list">
+        <view
+          wx:for="{{categoryList}}"
+          wx:key="key"
+          class="category-item {{selectedCategory === item.key ? 'category-item--active' : ''}}"
+          style="{{selectedCategory === item.key ? 'border-color:' + item.color + '; background-color: rgba(43,108,176,0.06);' : ''}}"
+          data-key="{{item.key}}"
+          bind:tap="onCategorySelect"
+        >
+          <category-pill category="{{item.key}}" size="small" />
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 内容编辑 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="text-subtitle text-bold">帖子内容</text>
+      <text class="required-mark">*</text>
+    </view>
+    <view class="textarea-wrapper">
+      <textarea
+        class="content-textarea"
+        value="{{content}}"
+        placeholder="分享你的经历、问题或想法..."
+        placeholder-class="textarea-placeholder"
+        maxlength="{{contentMax}}"
+        bindinput="onContentInput"
+        auto-height
+        show-confirm-bar="{{false}}"
+      />
+      <view class="char-counter">
+        <text class="{{contentLength > contentMax * 0.9 ? 'text-danger' : 'text-secondary'}} text-caption">
+          {{contentLength}}/{{contentMax}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图片上传 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="text-subtitle text-bold">添加图片</text>
+      <text class="text-caption text-secondary ml-sm">（选填）</text>
+    </view>
+    <image-uploader
+      images="{{images}}"
+      bind:add="onImageAdd"
+      bind:remove="onImageRemove"
+    />
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button
+      class="submit-btn {{submitting ? 'submit-btn--disabled' : ''}}"
+      disabled="{{submitting}}"
+      bind:tap="onSubmit"
+    >
+      <text wx:if="{{submitting}}" class="submit-btn-text">发布中...</text>
+      <text wx:else class="submit-btn-text">发布帖子</text>
+    </button>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="safe-bottom"></view>
+</view>

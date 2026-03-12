@@ -1,0 +1,18 @@
+<!--
+  我的评论页
+  功能开发中，显示占位提示
+-->
+<view class="page-my-comments">
+
+  <view class="placeholder-section">
+    <view class="placeholder-icon-wrapper">
+      <text class="placeholder-icon">&#x1F6A7;</text>
+    </view>
+    <text class="placeholder-title">功能开发中...</text>
+    <text class="placeholder-desc text-secondary">
+      我的评论功能正在紧锣密鼓地开发，敬请期待
+    </text>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

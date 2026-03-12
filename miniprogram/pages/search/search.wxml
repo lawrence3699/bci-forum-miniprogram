@@ -1,0 +1,108 @@
+<!--
+  搜索页 — 搜索帖子
+  搜索栏 + 分类快捷入口 + 搜索历史 + 结果列表
+-->
+<view class="page-search">
+  <!-- 搜索栏 -->
+  <view class="search-header">
+    <search-bar
+      value="{{keyword}}"
+      placeholder="搜索帖子..."
+      bind:input="onSearchInput"
+      bind:confirm="onSearchConfirm"
+      bind:clear="onSearchClear"
+    />
+  </view>
+
+  <!-- 搜索前内容：分类 + 历史 -->
+  <view wx:if="{{!hasSearched && !loading}}">
+    <!-- 热门分类 -->
+    <view class="section">
+      <text class="section-title">热门分类</text>
+      <view class="category-grid">
+        <view
+          wx:for="{{categoryList}}"
+          wx:key="key"
+          class="category-item"
+          bindtap="onCategoryTap"
+          data-key="{{item.key}}"
+        >
+          <view class="category-dot" style="background-color: {{item.color}};"></view>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 搜索历史 -->
+    <view wx:if="{{searchHistory.length > 0}}" class="section">
+      <view class="section-header">
+        <text class="section-title">搜索历史</text>
+        <text class="section-action" bindtap="onClearHistory">清空</text>
+      </view>
+      <view class="history-list">
+        <view
+          wx:for="{{searchHistory}}"
+          wx:key="*this"
+          class="history-tag"
+          bindtap="onHistoryTap"
+          data-keyword="{{item}}"
+        >
+          <text class="history-tag-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索中 -->
+  <view wx:if="{{loading}}" class="skeleton-list">
+    <loading-skeleton type="post" count="3" />
+  </view>
+
+  <!-- 搜索结果 -->
+  <view wx:elif="{{hasSearched && !isEmpty}}" class="result-list">
+    <!-- 分类筛选栏 -->
+    <scroll-view class="filter-scroll" scroll-x="true" enhanced="true" show-scrollbar="{{false}}">
+      <view class="filter-list">
+        <view
+          class="filter-chip {{selectedCategory === '' ? 'filter-chip--active' : ''}}"
+          bindtap="onCategoryTap"
+          data-key=""
+        >
+          <text class="filter-chip-text">全部</text>
+        </view>
+        <view
+          wx:for="{{categoryList}}"
+          wx:key="key"
+          class="filter-chip {{selectedCategory === item.key ? 'filter-chip--active' : ''}}"
+          bindtap="onCategoryTap"
+          data-key="{{item.key}}"
+        >
+          <text class="filter-chip-text">{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 帖子列表 -->
+    <view class="post-list">
+      <view class="post-list-item" wx:for="{{results}}" wx:key="_id">
+        <post-card post="{{item}}" bind:tap="onPostTap" />
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loadingMore}}" class="loading-more">
+      <text class="loading-more-text">加载中...</text>
+    </view>
+    <view wx:elif="{{!hasMore}}" class="loading-more">
+      <text class="loading-more-text">没有更多了</text>
+    </view>
+  </view>
+
+  <!-- 空结果 -->
+  <empty-state
+    wx:elif="{{hasSearched && isEmpty}}"
+    icon="🔍"
+    title="未找到相关帖子"
+    description="换个关键词或分类试试吧"
+  />
+</view>

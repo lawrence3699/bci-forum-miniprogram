@@ -1,0 +1,38 @@
+/**
+ * category-pill 分类标签样式
+ */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pill-normal {
+  padding: 6rpx 20rpx;
+  height: 48rpx;
+}
+
+.pill-small {
+  padding: 8rpx 16rpx;
+  min-height: 48rpx;
+}
+
+.pill-text {
+  line-height: 1.2;
+}
+
+.pill-normal .pill-text {
+  font-size: var(--font-caption);
+}
+
+.pill-small .pill-text {
+  font-size: var(--font-caption-sm);
+}
+
+.pill:active {
+  opacity: 0.8;
+}

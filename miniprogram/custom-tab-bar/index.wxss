@@ -1,0 +1,124 @@
+/**
+ * 自定义 Tab Bar 样式
+ * 重点：中间凸起的圆形 (+) 发帖按钮
+ * 所有颜色使用 CSS 变量
+ */
+
+.tab-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background-color: var(--color-card-bg);
+  border-top: 1px solid var(--color-border);
+  z-index: 999;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 88rpx;
+  position: relative;
+}
+
+/* 中间凸起按钮容器 */
+.tab-item--center {
+  position: relative;
+  margin-top: -40rpx;
+}
+
+/* 圆形 (+) 按钮 */
+.create-btn {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-float);
+  position: relative;
+  top: -20rpx;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.create-btn:active {
+  transform: scale(0.92);
+  box-shadow: var(--shadow-card);
+}
+
+/* + 号图标 */
+.create-btn-icon {
+  color: #FFFFFF;
+  font-size: 56rpx;
+  font-weight: 300;
+  line-height: 1;
+  margin-top: -4rpx;
+}
+
+/* Tab 图标（图片） */
+.tab-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 4rpx;
+}
+
+/* Tab 图标（文字 emoji） */
+.tab-icon-emoji {
+  font-size: 44rpx;
+  line-height: 1;
+  margin-bottom: 4rpx;
+}
+
+.tab-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tab 文字 */
+.tab-text {
+  font-size: var(--font-caption-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.2;
+}
+
+.tab-text--active {
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.tab-text--center {
+  color: var(--color-text-secondary);
+  margin-top: -12rpx;
+}
+
+/* 通知红点 */
+.notification-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -16rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: var(--spacing-sm);
+  background-color: var(--color-danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--spacing-xs);
+}
+
+.notification-badge-text {
+  color: #FFFFFF;
+  font-size: var(--font-caption-sm);
+  line-height: 1;
+}

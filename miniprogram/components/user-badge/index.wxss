@@ -1,0 +1,51 @@
+/**
+ * user-badge 用户徽章样式
+ */
+
+.user-badge {
+  display: inline-flex;
+}
+
+.user-badge:active {
+  opacity: 0.8;
+}
+
+.avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.admin-icon {
+  position: absolute;
+  bottom: -4rpx;
+  right: -4rpx;
+  width: 24rpx;
+  height: 24rpx;
+  background-color: var(--color-warning);
+  border-radius: var(--radius-pill);
+  border: 2rpx solid var(--color-card-bg);
+}
+
+.admin-icon-text {
+  font-size: 16rpx;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+.nickname {
+  font-size: var(--font-body);
+  color: var(--color-text-primary);
+  max-width: 240rpx;
+}
+
+.admin-tag {
+  background-color: var(--color-warning-bg, rgba(214, 158, 46, 0.15));
+  border-radius: var(--radius-pill);
+  padding: 2rpx 12rpx;
+}
+
+.admin-tag-text {
+  font-size: var(--font-caption-sm);
+  color: var(--color-warning);
+  white-space: nowrap;
+}

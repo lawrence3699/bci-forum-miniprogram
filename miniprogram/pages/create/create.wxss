@@ -1,0 +1,122 @@
+/**
+ * 发帖页样式
+ */
+
+.page-create {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding: var(--spacing-md);
+  padding-bottom: 200rpx;
+}
+
+/* 区域 */
+.section {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+}
+
+.required-mark {
+  color: var(--color-danger);
+  font-size: var(--font-subtitle);
+  margin-left: var(--spacing-xs);
+}
+
+/* 分类选择 */
+.category-scroll {
+  white-space: nowrap;
+  margin: 0 calc(-1 * var(--spacing-lg));
+  padding: 0 var(--spacing-lg);
+}
+
+.category-list {
+  display: inline-flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) 0;
+}
+
+.category-item {
+  flex-shrink: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-lg);
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.category-item--active {
+  border-color: var(--color-primary);
+  background-color: rgba(43, 108, 176, 0.06);
+}
+
+/* 内容编辑 */
+.textarea-wrapper {
+  position: relative;
+}
+
+.content-textarea {
+  width: 100%;
+  min-height: 240rpx;
+  font-size: var(--font-body);
+  color: var(--color-text-primary);
+  line-height: 1.8;
+  padding: var(--spacing-sm);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+}
+
+.textarea-placeholder {
+  color: var(--color-text-secondary);
+  font-size: var(--font-body);
+}
+
+.char-counter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-xs);
+}
+
+/* 提交按钮 */
+.submit-section {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-card-bg);
+  box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md);
+  border: none;
+}
+
+.submit-btn:active {
+  opacity: 0.85;
+}
+
+.submit-btn--disabled {
+  opacity: 0.5;
+}
+
+.submit-btn-text {
+  color: #FFFFFF;
+  font-size: var(--font-subtitle);
+  font-weight: 600;
+}
